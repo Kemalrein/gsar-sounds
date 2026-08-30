@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GSAR Sounds</title>
   <meta name="description" content="GSAR Sounds - Playlists und Songs der Gesamtschule Am Rosenberg.">
+  <meta name="theme-color" content="#080a0d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GSAR Sounds">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preload" href="assets/img/logo-gsar.jpg" as="image">
   <style>
     :root {
@@ -2237,43 +2243,49 @@
       }
 
       .hero {
-        min-height: 302px;
+        min-height: 344px;
       }
 
       .hero-slide {
-        min-height: 302px;
+        min-height: 344px;
       }
 
       .hero-content {
-        min-height: 302px;
+        min-height: 344px;
         align-content: center;
-        gap: 14px;
-        padding: 24px 24px 54px;
+        gap: 12px;
+        padding: 24px 24px 72px;
       }
 
       .hero h1,
       .hero h2 {
         max-width: 100%;
-        font-size: clamp(2.8rem, 12vw, 3.55rem);
-        line-height: .94;
+        font-size: clamp(2.3rem, 10vw, 3rem);
+        line-height: .98;
       }
 
       .hero p {
-        font-size: .92rem;
+        font-size: .88rem;
         line-height: 1.45;
       }
 
       .hero-actions {
-        display: grid;
-        grid-template-columns: 1fr;
-        max-width: 158px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        max-width: 100%;
       }
 
       .primary-btn,
       .ghost-btn {
-        min-height: 42px;
+        min-height: 40px;
         padding: 0 12px;
+        font-size: .9rem;
         white-space: nowrap;
+      }
+
+      .hero-dots {
+        bottom: 22px;
       }
 
       .section-head {
@@ -3514,6 +3526,12 @@
     renderSpotlights();
     restartHeroTimer();
     updateCurrentTrack(false);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
